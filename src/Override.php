@@ -26,7 +26,7 @@ use function is_dir;
 use function is_numeric;
 use function is_string;
 use function realpath;
-use function spl_object_hash;
+use function spl_object_id;
 use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
@@ -229,7 +229,7 @@ class Override
             } elseif (is_string($val)) {
                 $functionCallMap['\\' . $key] = $val . '\\' . $key;
             } elseif ($val instanceof Closure) {
-                $name = $key . '_' . spl_object_hash($val);
+                $name = $key . '_' . spl_object_id($val);
                 ClosureHandler::getInstance()->addClosure($name, $val);
 
                 $functionCallMap['\\' . $key] = ClosureHandler::class . '::getInstance()->' . $name;
